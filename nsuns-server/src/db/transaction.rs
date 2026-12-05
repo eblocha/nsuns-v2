@@ -62,7 +62,7 @@ macro_rules! transaction {
         async {
             anyhow::Context::context(
                 tracing_futures::Instrument::instrument(
-                    sqlx::Transaction::begin($crate::acquire!($pool).await?),
+                    sqlx::Transaction::begin($crate::acquire!($pool).await?, None),
                     $crate::pool_span!("begin transaction", $pool),
                 )
                 .await,
