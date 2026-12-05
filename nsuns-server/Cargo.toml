@@ -24,6 +24,7 @@ jsonwebtoken = "9.3.0"
 metrics = "0.21.1"
 metrics-exporter-prometheus = "0.12.1"
 metrics-process = "1.0.13"
+mimalloc = { version = "0.1.52" }
 opentelemetry = { version = "0.24.0", features = ["metrics"] }
 opentelemetry-http = "0.13.0"
 opentelemetry-otlp = "0.17.0"
@@ -67,9 +68,6 @@ utoipa = { version = "4.2.3", features = ["axum_extras", "uuid"] }
 utoipa-swagger-ui = { version = "7.1.0", features = ["axum"] }
 uuid = { version = "1.4.0", features = ["serde", "v4"] }
 validator = { version = "0.16.1", features = ["derive"] }
-
-[target.'cfg(not(target_env = "msvc"))'.dependencies]
-tikv-jemallocator = "0.5"
 
 [dev-dependencies]
 axum-test-helper = "0.4.0"
